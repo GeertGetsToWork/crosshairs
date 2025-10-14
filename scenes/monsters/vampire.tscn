@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3 uid="uid://cvpqfx1rgskwc"]
+
+[ext_resource type="Script" uid="uid://cdvodet60snly" path="res://vampire.gd" id="1_pkj6t"]
+[ext_resource type="Shader" uid="uid://464jvb1d08mn" path="res://outline.gdshader" id="2_0iv1q"]
+[ext_resource type="Texture2D" uid="uid://bvxviaxmt7aen" path="res://assets/subjects/base_villager.png" id="2_nyhg1"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gbhdq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nqoua"]
+resource_local_to_scene = true
+shader = ExtResource("2_0iv1q")
+shader_parameter/onoff = false
+
+[node name="vampire" type="Area2D" groups=["monster", "npc", "vampire"]]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_pkj6t")
+
+[node name="Timer_walk" type="Timer" parent="."]
+wait_time = 4.0
+
+[node name="Timer_hunger" type="Timer" parent="."]
+wait_time = 2.155
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_gbhdq")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_nqoua")
+texture = ExtResource("2_nyhg1")
+hframes = 2
+
+[node name="movementLine" type="Line2D" parent="."]
+width = 2.0
+default_color = Color(0.164706, 0.615686, 1, 1)
+
+[connection signal="timeout" from="Timer_walk" to="." method="_on_timer_walk_timeout"]
+[connection signal="timeout" from="Timer_hunger" to="." method="_on_timer_hunger_timeout"]

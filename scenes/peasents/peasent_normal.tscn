@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3 uid="uid://cm6d0v6u56v1i"]
+
+[ext_resource type="Script" uid="uid://d0ahbxvybxyyi" path="res://scenes/peasents/peasent_normal.gd" id="1_7xtjd"]
+[ext_resource type="Shader" uid="uid://464jvb1d08mn" path="res://outline.gdshader" id="1_m66iy"]
+[ext_resource type="Script" uid="uid://3dfpk3utlman" path="res://scenes/peasents/hitbox.gd" id="2_0u0ms"]
+[ext_resource type="Texture2D" uid="uid://bvxviaxmt7aen" path="res://assets/subjects/base_villager.png" id="2_7xtjd"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0u0ms"]
+radius = 6.0
+height = 18.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bg84h"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bgs5s"]
+resource_local_to_scene = true
+shader = ExtResource("1_m66iy")
+shader_parameter/onoff = false
+
+[node name="peasent_normal" type="CharacterBody2D" groups=["npc", "peasent"]]
+script = ExtResource("1_7xtjd")
+
+[node name="movementLine" type="Line2D" parent="."]
+visible = false
+width = 2.0
+default_color = Color(0, 1, 0, 1)
+
+[node name="Timer_breath" type="Timer" parent="."]
+
+[node name="Timer_walk" type="Timer" parent="."]
+wait_time = 4.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_0u0ms")
+
+[node name="hitbox" type="Area2D" parent="." groups=["npc", "peasent"]]
+script = ExtResource("2_0u0ms")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox"]
+shape = SubResource("CapsuleShape2D_bg84h")
+
+[node name="Sprite2D" type="Sprite2D" parent="hitbox"]
+material = SubResource("ShaderMaterial_bgs5s")
+texture = ExtResource("2_7xtjd")
+hframes = 2
+
+[connection signal="timeout" from="Timer_breath" to="." method="_on_timer_breath_timeout"]
+[connection signal="timeout" from="Timer_walk" to="." method="_on_timer_walk_timeout"]

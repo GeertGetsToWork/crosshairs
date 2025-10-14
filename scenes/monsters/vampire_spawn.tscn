@@ -1,0 +1,49 @@
+[gd_scene load_steps=8 format=3 uid="uid://bc645gd4ljfvo"]
+
+[ext_resource type="Script" uid="uid://cl3feibmo5m06" path="res://scenes/monsters/vampire_spawn.gd" id="1_ec6eu"]
+[ext_resource type="Shader" uid="uid://464jvb1d08mn" path="res://outline.gdshader" id="2_oaq6y"]
+[ext_resource type="Texture2D" uid="uid://bvxviaxmt7aen" path="res://assets/subjects/base_villager.png" id="3_fqvxk"]
+[ext_resource type="Script" uid="uid://rwblxpamov12" path="res://scenes/monsters/hitbox.gd" id="4_14kla"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_55ynx"]
+radius = 6.0
+height = 16.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nqoua"]
+resource_local_to_scene = true
+shader = ExtResource("2_oaq6y")
+shader_parameter/onoff = false
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gbhdq"]
+
+[node name="vampireSpawn" type="CharacterBody2D" groups=["monster", "npc", "vampire_spawn"]]
+script = ExtResource("1_ec6eu")
+
+[node name="Timer_walk" type="Timer" parent="."]
+wait_time = 4.0
+
+[node name="Timer_hunger" type="Timer" parent="."]
+wait_time = 0.455
+
+[node name="movementLine" type="Line2D" parent="."]
+visible = false
+width = 2.0
+default_color = Color(0.164706, 0.615686, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_55ynx")
+
+[node name="hitbox" type="Area2D" parent="." groups=["monster", "npc", "vampire_spawn"]]
+script = ExtResource("4_14kla")
+
+[node name="Sprite2D" type="Sprite2D" parent="hitbox"]
+material = SubResource("ShaderMaterial_nqoua")
+texture = ExtResource("3_fqvxk")
+hframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox"]
+shape = SubResource("CapsuleShape2D_gbhdq")
+
+[connection signal="timeout" from="Timer_walk" to="." method="_on_timer_walk_timeout"]
+[connection signal="timeout" from="Timer_hunger" to="." method="_on_timer_hunger_timeout"]
+[connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]

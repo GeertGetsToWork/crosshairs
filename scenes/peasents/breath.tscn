@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://cqeutdhxywsjj"]
+
+[ext_resource type="Texture2D" uid="uid://bwp30ygd0imq0" path="res://assets/subjects/breath.png" id="1_f4yua"]
+[ext_resource type="Script" uid="uid://da4kljqgusu6i" path="res://scenes/peasents/breath.gd" id="2_gl20r"]
+
+[node name="breath" type="Sprite2D"]
+texture = ExtResource("1_f4yua")
+script = ExtResource("2_gl20r")
+
+[node name="destroy_timer" type="Timer" parent="."]
+
+[connection signal="timeout" from="destroy_timer" to="." method="_on_destroy_timer_timeout"]

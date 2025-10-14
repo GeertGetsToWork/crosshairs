@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://2efnhcxe656g"]
+
+[ext_resource type="Texture2D" uid="uid://bp6i441f1acea" path="res://assets/terrain_objects/snowy_house.png" id="1_hxfgj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_58smv"]
+size = Vector2(62, 41)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_38et7"]
+size = Vector2(16, 16)
+
+[node name="house" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_hxfgj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_58smv")
+
+[node name="door" type="Area2D" parent="."]
+collision_mask = 3
+
+[node name="door" type="CollisionShape2D" parent="door"]
+position = Vector2(-8, 24)
+shape = SubResource("RectangleShape2D_38et7")
